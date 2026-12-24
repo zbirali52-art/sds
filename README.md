@@ -56,6 +56,105 @@ audio/
   aware_theme_music.mp3
 data/
   sits.json
+tests/
+  structure.test.mjs
+.env.example
+.gitignore
+app.js
+audio-synth.js
+bell.wav
+canvas-bg.js
+charts.js
+index.html
+LICENSE
+README.md
+sds-website.zip
+server.py
+sits.db
+styles.css
+sync.js
+timeout.wav
+```
+
+## Quick Start
+
+```bash
+cp .env.example .env   # fill in your values; never commit .env
+python3 -m http.server 8000   # then open http://localhost:8000
+open index.html directly in a browser
+node --test tests/   # run the test suite
+```
+
+## Configuration
+
+All configuration is via environment variables. Copy `.env.example` to `.env` and fill in values — real secrets are never committed.
+
+## Roadmap / Security Notes
+
+- Keep dependencies pinned and environment-variable driven; rotate any credential that was ever committed.
+- Run the test suite and CI on every change; keep entrypoints (`index.html`, `manifest.json`, deployment configs) intact.
+
+
+## Original Project Documentation
+
+# sds
+
+strong determination sittting
+
+![CI](https://github.com/zbirali52-art/sds/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/License-MIT-yellow.svg) ![Stack](https://img.shields.io/badge/Stack-JavaScript-blue)
+
+## Problem & Use Case
+
+strong determination sittting Built and maintained by `zbirali52-art` as a focused, production-oriented tool — see the architecture and original notes below for the exact workflow it serves.
+
+## Architecture & Features
+
+- `.env.example`
+- `.github`
+- `.gitignore`
+- `LICENSE`
+- `README.md`
+- `app.js`
+- `assets`
+
+```mermaid
+flowchart LR
+    User[User / Operator]
+    envexample[.env.example]
+    github[.github]
+    gitignore[.gitignore]
+    LICENSE[LICENSE]
+    READMEmd[README.md]
+    appjs[app.js]
+    assets[assets]
+    User --> envexample
+    envexample --> github
+    github --> gitignore
+    gitignore --> LICENSE
+    LICENSE --> READMEmd
+    READMEmd --> appjs
+    appjs --> assets
+```
+
+## Tech Stack & Project Structure
+
+- **Primary stack:** JavaScript
+- **License:** MIT
+
+```
+.github/
+  workflows/
+    ci.yml
+assets/
+  aware_clean_loop.mp4
+  aware_clean_loop.webm
+  bg_cosmos_water.jpg
+  bg_deep_turtle.jpg
+  bg_ocean_night.jpg
+audio/
+  aware_theme_music.mp3
+data/
+  sits.json
 .env.example
 .gitignore
 app.js
@@ -159,19 +258,6 @@ Both Zabir and Soham can access the app from any phone, tablet, or laptop worldw
    - `app.js`
    - `charts.js`
    - `canvas-bg.js`
-   - `audio-synth.js`
-   - `sync.js`
-4. Go to repository **Settings** &rarr; **Pages** &rarr; select branch `main` &rarr; click **Save**.
-5. Your free permanent URL will be live at:
-   `https://<your-username>.github.io/adhitthana/`
+   
 
-### Option 2: Vercel / Netlify / Cloudflare Pages (Drag & Drop)
-1. Sign up for free at [Vercel](https://vercel.com) or [Netlify](https://netlify.com).
-2. Drag and drop the `adhitthana` folder into their dashboard.
-3. Your site is deployed in 10 seconds with a free `.vercel.app` or `.netlify.app` domain and free SSL!
-
-### Synchronizing Sits Between Zabir & Soham:
-- Open the app &rarr; Click **Sync** in the top bar.
-- Both Zabir and Soham should make sure their **Shared Room Code** is set to `zabir-soham` (or any custom passphrase you choose).
-- Any sit logged on one phone or computer will synchronize so you can always see each other's progress!
-- You can also export and import a complete JSON backup at any time with 1 click.
+<!-- truncated in generated header pass -->
